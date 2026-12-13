@@ -3,10 +3,12 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+// Pretendard: 한글/영문 모두 부드러운 산세리프 (가변 폰트, 자체 호스팅)
+const pretendard = localFont({
+  src: "../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  variable: "--font-pretendard",
+  weight: "45 920",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -42,7 +44,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${geistSans.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${pretendard.variable} font-sans antialiased`}>
+        {/* 배경 그라데이션: iOS에서 background-attachment: fixed 가 불안정해서 고정 레이어로 분리 */}
+        <div aria-hidden className="page-bg" />
+        {children}
+      </body>
     </html>
   );
 }
